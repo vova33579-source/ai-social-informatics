@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><title>ШІ-детектив</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Liberation Sans",Arial,sans-serif;background:#eef2f7;color:#1c2b3a}
+header{background:#1F3A5F;color:#fff;padding:14px 28px;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:22px}header span{font-size:14px;opacity:.85}
+.wrap{display:grid;grid-template-columns:260px 1fr 300px;gap:18px;padding:18px 28px}
+.card{background:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h2{font-size:15px;margin:0 0 10px;color:#1F3A5F;text-transform:uppercase;letter-spacing:.4px}
+.role{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e5e9ef;font-size:14px}
+.role b{color:#1F3A5F}.text{font-size:15px;line-height:1.6}
+.claim{padding:1px 3px;border-radius:3px;cursor:pointer}
+.c1{background:#d8f0d8}.c2{background:#f9d6d5}.c3{background:#fff1c2}.c4{background:#dde6f3}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+td,th{border:1px solid #d5dbe3;padding:6px;text-align:left;vertical-align:top}th{background:#f2f5f9}
+.st{display:inline-block;padding:2px 7px;border-radius:10px;font-size:12px;color:#fff}
+.ok{background:#3c8d40}.no{background:#c0392b}.q{background:#b58900}.p{background:#7f8c9d}
+button{border:0;border-radius:6px;padding:6px 9px;margin:2px;font-size:12px;cursor:pointer}
+.b1{background:#3c8d40;color:#fff}.b2{background:#c0392b;color:#fff}.b3{background:#b58900;color:#fff}
+.bar{height:10px;background:#e5e9ef;border-radius:5px;overflow:hidden;margin:6px 0 12px}.bar div{height:100%;background:#1F3A5F}
+textarea{width:100%;height:90px;font-family:inherit;font-size:13px;border:1px solid #cfd6df;border-radius:6px;padding:6px}
+.small{font-size:12px;color:#5b6b7c}
+@media(max-width:800px){.wrap{grid-template-columns:minmax(0,1fr)!important;padding:12px}header{flex-direction:column;align-items:flex-start;gap:4px}}
+</style></head><body>
+<header><h1>🔍 ШІ-детектив: командне розслідування</h1><span>Інформатика · Лабораторна робота 2 · Команда «Факт-Чек»</span></header>
+<div class="wrap">
+<div>
+ <div class="card"><h2>Ролі в команді</h2>
+  <div class="role"><span>Модератор</span><b>Студент А</b></div>
+  <div class="role"><span>Фактчекер</span><b>Студент Б</b></div>
+  <div class="role"><span>Аналітик джерел</span><b>Студент В</b></div>
+  <div class="role"><span>Доповідач</span><b>Студент Г</b></div>
+  <p class="small">Ролі змінюються в наступній роботі циклу.</p></div>
+ <div class="card" style="margin-top:14px"><h2>Прогрес розслідування</h2>
+  <div class="small">Перевірено тверджень: <b id="done">2</b> з 4</div><div class="bar"><div id="pb" style="width:50%"></div></div>
+  <div class="small">Правило команди: кожен факт підтверджуємо щонайменше двома незалежними джерелами.</div></div>
+</div>
+<div class="card"><h2>Текст № 3 (джерело невідоме)</h2>
+ <div class="text">
+ <span class="claim c1" data-i="0">Перший комп’ютер в Україні – МЕСМ – був створений у Києві під керівництвом С. О. Лебедєва.</span>
+ <span class="claim c2" data-i="1">За словами Ейнштейна, «комп’ютери ніколи не навчаться думати», що він сказав у 1951 році на лекції в Харкові.</span>
+ <span class="claim c4" data-i="2">Сучасні мовні моделі завжди перевіряють факти в інтернеті, тому їхні відповіді не містять помилок.</span>
+ <span class="claim c4" data-i="3">Українська Вікіпедія станом на 2025 рік містила понад 1,3 млн статей.</span>
+ </div>
+ <table><tr><th>№</th><th>Твердження</th><th>Статус</th><th>Джерела / аргументи команди</th><th>Рішення</th></tr>
+ <tr><td>1</td><td>МЕСМ створено в Києві під керівництвом С. О. Лебедєва</td><td><span class="st ok">підтверджено</span></td><td>Енциклопедія сучасної України; сайт Інституту кібернетики НАН України</td><td>—</td></tr>
+ <tr><td>2</td><td>Цитата Ейнштейна, лекція в Харкові, 1951</td><td><span class="st no">спростовано</span></td><td>Цитату не знайдено в жодному збірнику; Ейнштейн не відвідував Харків у 1951 р. – вигадана цитата</td><td>—</td></tr>
+ <tr id="r2"><td>3</td><td>Мовні моделі «завжди перевіряють факти»</td><td><span class="st p" id="s2">обговорюється</span></td><td>Фактчекер: «це перебільшення»; аналітик шукає документацію сервісу</td><td><button class="b1" onclick="setS(2,'ok')">✓</button><button class="b2" onclick="setS(2,'no')">✗</button><button class="b3" onclick="setS(2,'q')">?</button></td></tr>
+ <tr id="r3"><td>4</td><td>Понад 1,3 млн статей в укр. Вікіпедії (2025)</td><td><span class="st p" id="s3">обговорюється</span></td><td>Потрібна статистика на сайті Вікіпедії</td><td><button class="b1" onclick="setS(3,'ok')">✓</button><button class="b2" onclick="setS(3,'no')">✗</button><button class="b3" onclick="setS(3,'q')">?</button></td></tr>
+ </table>
+</div>
+<div>
+ <div class="card"><h2>Спільний висновок команди</h2>
+ <textarea>Текст змішує правдиві факти з вигаданими. Ознаки генерації ШІ: впевнений тон, точні дати без джерел, «зручна» цитата. Детектор Hive Moderation показав 87 % імовірності ШІ-тексту, але ми спираємось насамперед на перевірку фактів.</textarea>
+ <p class="small">Висновок погоджують усі учасники; доповідач представляє його групі.</p></div>
+ <div class="card" style="margin-top:14px"><h2>Рефлексія</h2>
+  <div class="small">1. Що було найскладніше?<br>2. Як ми дійшли згоди щодо твердження 3?<br>3. Яке правило перевірки я візьму собі?</div></div>
+</div></div>
+<script>
+const L={ok:['ok','підтверджено'],no:['no','спростовано'],q:['q','не вдалося перевірити']};
+function setS(i,k){const s=document.getElementById('s'+i);s.className='st '+L[k][0];s.textContent=L[k][1];
+const n=[...document.querySelectorAll('.st')].filter(e=>!e.classList.contains('p')).length;
+document.getElementById('done').textContent=n;document.getElementById('pb').style.width=(n/4*100)+'%'}
+</script></body></html>

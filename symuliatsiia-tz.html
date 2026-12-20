@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><title>Симуляція ТЗ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Liberation Sans",Arial,sans-serif;background:#eef2f7;color:#1c2b3a}
+header{background:#1F3A5F;color:#fff;padding:14px 28px;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:22px}header span{font-size:14px;opacity:.85}
+.wrap{display:grid;grid-template-columns:1fr 360px;gap:18px;padding:18px 28px}
+.card{background:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h2{font-size:15px;margin:0 0 10px;color:#1F3A5F;text-transform:uppercase;letter-spacing:.4px}
+.chat{height:470px;overflow:auto;padding-right:6px}
+.m{max-width:78%;padding:9px 12px;border-radius:10px;margin:8px 0;font-size:14px;line-height:1.45}
+.ai{background:#f3e8d6;border-top-left-radius:2px}.team{background:#dde6f3;margin-left:auto;border-top-right-radius:2px}
+.who{font-size:11px;font-weight:bold;color:#5b6b7c;margin-bottom:3px}
+.input{display:flex;gap:8px;margin-top:10px}.input input{flex:1;padding:9px;border:1px solid #cfd6df;border-radius:6px;font-size:14px}
+.input button{background:#1F3A5F;color:#fff;border:0;border-radius:6px;padding:0 16px}
+.req{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #e5e9ef;font-size:13.5px}
+.req input{margin-top:3px}.done{color:#3c8d40;font-weight:bold}.todo{color:#b58900;font-weight:bold}
+.roles{font-size:13px;line-height:1.7}.roles b{color:#1F3A5F}
+.small{font-size:12px;color:#5b6b7c}
+@media(max-width:800px){.wrap{grid-template-columns:minmax(0,1fr)!important;padding:12px}header{flex-direction:column;align-items:flex-start;gap:4px}}
+</style></head><body>
+<header><h1>🤝 Симуляція ТЗ: переговори із замовником</h1><span>Інформатика · Робота 4 · Команда 2 · Чат-бот у ролі замовника</span></header>
+<div class="wrap">
+<div class="card"><h2>Діалог із «замовником» (мовна модель)</h2>
+<div class="chat" id="chat">
+ <div class="m ai"><div class="who">Замовник (ШІ) · ГО «Зелене місто»</div>Добрий день! Нам потрібен сайт… ну, щоб усі дізналися про наші екологічні акції. І щоб було красиво. Бюджет у нас невеликий.</div>
+ <div class="m team"><div class="who">Менеджер проєкту (від імені команди)</div>Добрий день! Уточніть, будь ласка: хто має бути основними відвідувачами сайту – школярі, батьки, волонтери?</div>
+ <div class="m ai"><div class="who">Замовник (ШІ)</div>Мабуть, усі… Але найбільше хочемо залучити молодь до волонтерства. І ще щоб можна було записатися на прибирання парку.</div>
+ <div class="m team"><div class="who">Менеджер проєкту</div>Тоді пропонуємо: головна сторінка з календарем акцій, сторінка «Стати волонтером» із формою запису, новини та контакти. Чи потрібна мобільна версія?</div>
+ <div class="m ai"><div class="who">Замовник (ШІ)</div>Обов’язково, всі ж із телефонів! А можна ще онлайн-магазин еко-сумок? Хоча… бюджет…</div>
+ <div class="m team"><div class="who">Менеджер проєкту</div>Команда обговорила: магазин суттєво збільшить вартість. Пропонуємо компроміс – у першій версії розмістити каталог із контактами для замовлення, а магазин додати пізніше. Погоджуєтеся?</div>
+ <div class="m ai"><div class="who">Замовник (ШІ)</div>Так, це розумно. Записуйте: каталог зараз, магазин – у наступному етапі.</div>
+</div>
+<div class="input"><input placeholder="Запитання команди до замовника (вводить менеджер проєкту)…"><button>Надіслати</button></div>
+<p class="small">Інші учасники пропонують уточнення в командному чаті; спілкується з «замовником» лише менеджер.</p>
+</div>
+<div>
+ <div class="card"><h2>Технічне завдання (заповнює аналітик)</h2>
+  <div class="req"><input type="checkbox" checked><div><b>Мета:</b> залучення молоді до екологічного волонтерства</div></div>
+  <div class="req"><input type="checkbox" checked><div><b>Цільова аудиторія:</b> молодь 14–25 років, волонтери</div></div>
+  <div class="req"><input type="checkbox" checked><div><b>Структура:</b> Головна (календар акцій), «Стати волонтером», Новини, Каталог, Контакти</div></div>
+  <div class="req"><input type="checkbox" checked><div><b>Функції:</b> форма запису на акції; адаптивна мобільна версія</div></div>
+  <div class="req"><input type="checkbox" checked><div><b>Компроміс:</b> каталог замість магазину (магазин – етап 2)</div></div>
+  <div class="req"><input type="checkbox"><div><b>Терміни та бюджет:</b> <span class="todo">уточнити</span></div></div>
+  <div class="req"><input type="checkbox"><div><b>Стиль оформлення:</b> <span class="todo">запропонувати 2 варіанти (дизайнер)</span></div></div>
+  <p class="small">Виконано: <span class="done">5 з 7</span> пунктів</p></div>
+ <div class="card" style="margin-top:14px"><h2>Ролі команди</h2>
+  <div class="roles"><b>Менеджер проєкту</b> – веде діалог<br><b>Аналітик</b> – фіксує вимоги<br><b>Дизайнер</b> – пропонує рішення<br><b>Секретар</b> – протокол і таймінг (25 хв)</div></div>
+</div></div>
+<script>
+document.querySelector('.input button').onclick=()=>{const i=document.querySelector('.input input');if(!i.value)return;
+const d=document.createElement('div');d.className='m team';d.innerHTML='<div class="who">Менеджер проєкту</div>'+i.value.replace(/</g,'&lt;');
+document.getElementById('chat').appendChild(d);i.value='';}
+</script></body></html>
