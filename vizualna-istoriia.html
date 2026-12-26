@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Візуальна історія</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Liberation Sans",Arial,sans-serif;background:#eef2f7;color:#1c2b3a}
+header{background:#1F3A5F;color:#fff;padding:14px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+header h1{margin:0;font-size:22px}header span{font-size:14px;opacity:.85}
+.wrap{display:grid;grid-template-columns:250px 1fr 310px;gap:18px;padding:18px 28px}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h2{font-size:15px;margin:0 0 10px;color:#1F3A5F;text-transform:uppercase;letter-spacing:.4px}
+.role{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e5e9ef;font-size:14px}.role b{color:#1F3A5F}
+.small{font-size:12px;color:#5b6b7c;line-height:1.45}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{border:1px solid #1F3A5F;background:#fff;color:#1F3A5F;border-radius:18px;padding:6px 14px;font-size:13px;cursor:pointer}
+.tabs button.on{background:#1F3A5F;color:#fff}
+.info{border-radius:10px;padding:16px;background:linear-gradient(160deg,#0f5e57,#2A9D8F);color:#fff}
+.info h3{margin:0 0 4px;font-size:24px}.info .sub{opacity:.9;font-size:13px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.tile{background:rgba(255,255,255,.14);border-radius:8px;padding:10px;font-size:13px;line-height:1.35;min-height:120px}
+.tile .n{font-size:26px}.tile b{display:block;margin:4px 0}
+.draft .tile{background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.5)}
+.src{margin-top:10px;font-size:11px;opacity:.85}
+.note{margin-top:10px;font-size:13px;padding:8px 10px;border-radius:6px;background:#fff4d6;color:#6b5200}
+.fb{border-left:0;background:#f4f7fa;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:13px;line-height:1.4}
+.fb i{color:#5b6b7c;font-style:normal;font-size:12px;display:block}
+.g{color:#2e7d32}.y{color:#b07a00}.q{color:#1F3A5F}
+textarea,select{width:100%;font-family:inherit;font-size:13px;border:1px solid #cfd6df;border-radius:6px;padding:6px;margin-top:4px}
+textarea{height:60px}
+.btn{background:#1F3A5F;color:#fff;border:0;border-radius:6px;padding:7px 12px;font-size:13px;cursor:pointer;margin-top:6px}
+.chk{font-size:13px;padding:4px 0}
+footer{padding:0 28px 18px;font-size:12px;color:#5b6b7c}
+</style></head><body>
+<header><h1>🎨 Візуальна історія: спільна інфографіка</h1><span>Інформатика · Робота 6 · Команда «Піксель» · Canva Magic Design / Gamma</span></header>
+<div class="wrap">
+<div>
+ <div class="card"><h2>Ролі в команді</h2>
+  <div class="role"><span>Сценарист</span><b>Студент А</b></div>
+  <div class="role"><span>Дизайнер</span><b>Студент Б</b></div>
+  <div class="role"><span>Фактчекер</span><b>Студент В</b></div>
+  <div class="role"><span>Презентер</span><b>Студент Г</b></div>
+  <p class="small">Тема обирається командою: безпека в мережі, цифрова гігієна, протидія кібербулінгу.</p></div>
+ <div class="card" style="margin-top:14px"><h2>Чек-лист команди</h2>
+  <div class="chk">☑ Чернетку ШІ обговорено всією командою</div>
+  <div class="chk">☑ Кожну пораду перевірено за джерелом</div>
+  <div class="chk">☑ Узгоджено єдиний стиль і кольори</div>
+  <div class="chk">☐ Отримано відгук іншої команди</div></div>
+</div>
+<div class="card">
+ <h2>Інфографіка «Цифрова гігієна: 5 правил»</h2>
+ <div class="tabs"><button id="t1" onclick="show(0)">Чернетка ШІ</button><button id="t2" class="on" onclick="show(1)">Після доопрацювання командою</button></div>
+ <div id="v0" class="info draft" style="display:none">
+  <h3>Будь у безпеці онлайн!</h3><div class="sub">Згенеровано Canva Magic Design за запитом команди</div>
+  <div class="grid">
+   <div class="tile"><div class="n">1</div><b>Сильний пароль</b>Використовуй складні паролі.</div>
+   <div class="tile"><div class="n">2</div><b>Антивірус</b>Встанови антивірус.</div>
+   <div class="tile"><div class="n">3</div><b>Обережно з посиланнями</b>Не відкривай підозріле.</div>
+   <div class="tile"><div class="n">4</div><b>Оновлення</b>Оновлюй усе.</div>
+   <div class="tile"><div class="n">5</div><b>Соцмережі</b>«90 % зламів – через соцмережі»</div>
+  </div>
+  <div class="src">Джерела: не вказано</div>
+ </div>
+ <div id="v1" class="info">
+  <h3>Цифрова гігієна: 5 правил студента</h3><div class="sub">Версія 2 · текст і структуру доопрацювала команда «Піксель»</div>
+  <div class="grid">
+   <div class="tile"><div class="n">🔑</div><b>Паролі</b>Різний пароль для кожного сервісу + менеджер паролів.</div>
+   <div class="tile"><div class="n">📱</div><b>Двофакторна автентифікація</b>Увімкни для пошти й соцмереж.</div>
+   <div class="tile"><div class="n">🎣</div><b>Фішинг</b>Перевір адресу відправника і посилання перед кліком.</div>
+   <div class="tile"><div class="n">🔄</div><b>Оновлення</b>Встановлюй оновлення ОС і застосунків вчасно.</div>
+   <div class="tile"><div class="n">🤝</div><b>Повага онлайн</b>Не поширюй чужі фото й дані без згоди.</div>
+  </div>
+  <div class="src">Джерела перевірено фактчекером · вигадану статистику «90 %» з чернетки видалено</div>
+ </div>
+ <div class="note" id="nt">Що змінила команда: прибрала неперевірену цифру, додала правило про повагу онлайн, переписала поради конкретними діями.</div>
+</div>
+<div>
+ <div class="card"><h2>Відгук команди «Байт»</h2>
+  <div class="fb"><i class="g">✔ Що вдалося</i>Чіткі дії замість загальних порад, приємні кольори.</div>
+  <div class="fb"><i class="y">✎ Що можна покращити</i>Збільшити шрифт у плитках, додати QR на джерела.</div>
+  <div class="fb"><i class="q">? Запитання</i>Чому прибрали пораду про антивірус?</div>
+  <div id="extra"></div>
+  <select id="kind"><option value="g">Що вдалося</option><option value="y">Що можна покращити</option><option value="q">Запитання</option></select>
+  <textarea id="txt" placeholder="Ваш відгук (критикуємо ідеї, а не людей)"></textarea>
+  <button class="btn" onclick="add()">Додати відгук</button></div>
+ <div class="card" style="margin-top:14px"><h2>Рефлексія</h2>
+  <div class="small">1. Чию ідею ми прийняли після суперечки?<br>2. Яку пораду ШІ ми відкинули і чому?<br>3. Як я сприйняв(-ла) критику іншої команди?</div></div>
+</div>
+</div>
+<footer>Зразок навчального середовища, підготовлений автором магістерської роботи для демонстрації методики (Робота 6 циклу). Дані студентів умовні.</footer>
+<script>
+function show(i){document.getElementById('v0').style.display=i?'none':'block';document.getElementById('v1').style.display=i?'block':'none';
+document.getElementById('t1').className=i?'':'on';document.getElementById('t2').className=i?'on':'';
+document.getElementById('nt').textContent=i?'Що змінила команда: прибрала неперевірену цифру, додала правило про повагу онлайн, переписала поради конкретними діями.':'Завдання команди: знайти в чернетці ШІ загальні фрази, неперевірені факти й обговорити, що змінити.';}
+function add(){var t=document.getElementById('txt').value.trim();if(!t)return;var k=document.getElementById('kind');var d=document.createElement('div');d.className='fb';
+d.innerHTML='<i class="'+k.value+'">'+({g:'✔ Що вдалося',y:'✎ Що можна покращити',q:'? Запитання'})[k.value]+'</i>';d.appendChild(document.createTextNode(t));document.getElementById('extra').appendChild(d);document.getElementById('txt').value='';}
+</script>
+</body></html>

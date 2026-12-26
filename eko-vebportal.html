@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Еко-вебпортал коледжу</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Liberation Sans",Arial,sans-serif;background:#eef2f7;color:#1c2b3a}
+header{background:#1F3A5F;color:#fff;padding:14px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+header h1{margin:0;font-size:22px}header span{font-size:14px;opacity:.85}
+.wrap{display:grid;grid-template-columns:1fr 330px;gap:18px;padding:18px 28px}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h2{font-size:15px;margin:0 0 10px;color:#1F3A5F;text-transform:uppercase;letter-spacing:.4px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid #2e7d4f;background:#fff;color:#2e7d4f;border-radius:18px;padding:6px 12px;font-size:13px;cursor:pointer}
+.tabs button.on{background:#2e7d4f;color:#fff}
+.site{border:1px solid #d5dbe3;border-radius:10px;overflow:hidden}
+.bar{background:#e9edf2;padding:6px 10px;font-size:12px;color:#5b6b7c}
+.nav{background:#2e7d4f;color:#fff;display:flex;gap:18px;padding:10px 16px;font-size:14px;align-items:center}
+.nav .logo{font-weight:bold;font-size:16px;margin-right:auto}.nav span.cur{text-decoration:underline}
+.hero{padding:18px 16px;background:#e8f5ec;display:flex;justify-content:space-between;gap:14px}
+.hero h3{margin:0 0 6px;font-size:22px;color:#1d5c38}.hero p{margin:0;font-size:14px;line-height:1.5}
+.hero .ph{min-width:150px;height:100px;border-radius:8px;background:repeating-linear-gradient(45deg,#c8e6d2,#c8e6d2 10px,#b7ddc4 10px,#b7ddc4 20px);display:flex;align-items:center;justify-content:center;font-size:40px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 16px}
+.c{border:1px solid #d5e8dc;border-radius:8px;padding:10px;font-size:13px;line-height:1.4}.c b{color:#1d5c38;display:block;margin-bottom:4px}
+.team{display:flex;gap:10px;align-items:center;font-size:13px;margin-top:10px;color:#5b6b7c}
+.task{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:6px 0;border-bottom:1px solid #e5e9ef}
+.st{padding:2px 8px;border-radius:10px;font-size:11px;color:#fff;white-space:nowrap}.d{background:#3c8d40}.w{background:#b58900}.r{background:#7f8c9d}
+.agree{font-size:13px;line-height:1.5;margin:0;padding-left:18px}
+.log{font-size:12px;line-height:1.45;background:#f4f7fa;border-radius:6px;padding:6px 8px;margin-bottom:6px}
+.log b{color:#1F3A5F}
+footer{padding:0 28px 18px;font-size:12px;color:#5b6b7c}
+</style></head><body>
+<header><h1>🌱 Еко-вебпортал коледжу: командний проєкт</h1><span>Інформатика · Робота 7 · 4 команди · Figma + Notion AI + ChatGPT + Hive Moderation</span></header>
+<div class="wrap">
+<div class="card">
+ <h2>Макет порталу (кожна команда – свій розділ)</h2>
+ <div class="tabs" id="tabs"></div>
+ <div class="site">
+  <div class="bar">eko-koledzh.prototype · макет у Figma · тиждень 3 з 4</div>
+  <div class="nav"><span class="logo">🌿 Еко-коледж</span><span id="navs"></span></div>
+  <div class="hero"><div><h3 id="h"></h3><p id="p"></p></div><div class="ph" id="ic"></div></div>
+  <div class="cards" id="cards"></div>
+ </div>
+ <div class="team" id="team"></div>
+</div>
+<div>
+ <div class="card"><h2>План робіт (Notion)</h2><div id="tasks"></div></div>
+ <div class="card" style="margin-top:14px"><h2>Міжгрупові домовленості</h2>
+  <ul class="agree"><li>Єдині кольори: зелений #2E7D4F, світлий #E8F5EC</li><li>Однакова навігація і шапка на всіх сторінках</li><li>Спільний словник термінів (наприклад, «сортування», а не «розділення»)</li><li>Зустріч керівників команд – щопонеділка</li></ul></div>
+ <div class="card" style="margin-top:14px"><h2>Журнал використання ШІ</h2>
+  <div class="log"><b>ChatGPT</b> – чернетка тексту «Як сортувати пластик»; редактор скоротив і перевірив за сайтом міськради.</div>
+  <div class="log"><b>Hive Moderation</b> – перевірка зображень для розділу «Новини» перед публікацією.</div>
+  <div class="log"><b>Notion AI</b> – підсумок зустрічі керівників команд.</div></div>
+</div>
+</div>
+<footer>Зразок навчального середовища, підготовлений автором магістерської роботи для демонстрації методики (Робота 7 циклу, додаток Е). Дані студентів умовні.</footer>
+<script>
+var S=[
+{t:"Сортування відходів",i:"♻️",h:"Сортуємо разом",p:"Де в коледжі стоять контейнери, що куди викидати і чому це важливо.",c:[["Карта контейнерів","3 точки на території коледжу"],["Пам'ятка","Пластик, папір, скло – як розпізнати"],["Челендж","Тиждень без одноразового посуду"]],team:"Команда 1: керівник, дизайнер, редактор, тестувальник, комунікатор",
+ k:[["Структура розділу","d"],["Тексти перевірено","w"],["Макет у Figma","w"]]},
+{t:"Озеленення",i:"🌳",h:"Зелений коледж",p:"Студентські ініціативи з висадки дерев і догляду за клумбами.",c:[["Календар толок","Запис на найближчу акцію"],["Фотозвіт","Що вже висадили"],["Рослина місяця","Як доглядати"]],team:"Команда 2: керівник, дизайнер, редактор, тестувальник, комунікатор",
+ k:[["Інтерв'ю з викладачем біології","d"],["Макет у Figma","d"],["Взаємне рецензування","r"]]},
+{t:"Енергозбереження",i:"💡",h:"Економимо енергію",p:"Прості звички, які зменшують споживання електроенергії в аудиторіях.",c:[["5 звичок","Світло, зарядки, монітори"],["Калькулятор","Скільки заощадить група"],["Під час відключень","Як працювати без світла"]],team:"Команда 3: керівник, дизайнер, редактор, тестувальник, комунікатор",
+ k:[["Збір даних","d"],["Калькулятор (прототип)","w"],["Перевірка фактів","w"]]},
+{t:"Новини та події",i:"📰",h:"Новини еко-руху",p:"Анонси акцій, результати конкурсів, історії студентів.",c:[["Анонси","Найближчі події"],["Історії","Голос студентів"],["Підписка","Розсилка новин"]],team:"Команда 4: керівник, дизайнер, редактор, тестувальник, комунікатор",
+ k:[["Модерація зображень","d"],["Шаблон новини","d"],["Узгодження стилю з іншими","w"]]}];
+var cur=0,lab={d:"готово",w:"в роботі",r:"заплановано"};
+function draw(){document.getElementById('tabs').innerHTML=S.map(function(s,i){return '<button class="'+(i==cur?'on':'')+'" onclick="cur='+i+';draw()">'+s.i+' '+s.t+'</button>'}).join('');
+document.getElementById('navs').innerHTML=S.map(function(s,i){return '<span class="'+(i==cur?'cur':'')+'">'+s.t+'</span>'}).join(' · ');
+var s=S[cur];document.getElementById('h').textContent=s.h;document.getElementById('p').textContent=s.p;document.getElementById('ic').textContent=s.i;
+document.getElementById('cards').innerHTML=s.c.map(function(c){return '<div class="c"><b>'+c[0]+'</b>'+c[1]+'</div>'}).join('');
+document.getElementById('team').textContent='👥 '+s.team;
+document.getElementById('tasks').innerHTML=s.k.map(function(k){return '<div class="task"><span>'+k[0]+'</span><span class="st '+k[1]+'">'+lab[k[1]]+'</span></div>'}).join('');}
+draw();
+</script>
+</body></html>
